@@ -1,0 +1,34 @@
+
+body {
+    background-color: #20212b;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.noppa {
+    display: flex;
+    color: #20212b;
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 15px;
+    margin: 30px auto;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+}
+
+.heitto {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7655d8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.heitto:hover {
+    background-color: #5e40b5;
+}
