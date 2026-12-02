@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harjoitus: ajastettu ilmoitus</title>
+  <script src="ajastin.js" defer></script>
+  <link rel="stylesheet" href="ajastin.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Harjoitus: ajastettu ilmoitus</h1>
+
+    <section class="card">
+      <h2>Kokeile</h2>
+
+      <div class="controls">
+        <button id="showBtn" type="button">Näytä</button>
+        <button id="closeBtn" type="button" disabled>Sulje</button>
+
+        <div
+          class="progress-wrapper"
+          role="progressbar"
+          aria-label="Ilmoituksen jäljellä oleva aika"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="resultBox" class="result-box" aria-live="polite">
+        <span id="resultText">Tulos näkyy tässä.</span>
+        <span id="timeLeft" class="time-left"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
