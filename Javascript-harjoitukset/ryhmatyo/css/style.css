@@ -1,0 +1,391 @@
+/* SAMULIN TEKEMÄ CSS */
+
+
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+
+    /* Värit */
+
+    --color-bg: radial-gradient(circle at 20% 15%, #dbe8fd 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, #eaf3f5 0%, transparent 50%),
+                #f1f4f7;
+    --color-surface: #ffffff;
+    --color-text: #1f1f1f;
+    --color-text-muted: #4a4a4a;
+    --color-border: #6b6b6b;
+    --color-primary: #2b2b2b;
+    --color-primary-text: #ffffff;
+    --color-error: #c00000;
+
+    /* Fontit */
+
+    --font-main: "Space Grotesk", system-ui, sans-serif;
+    --font-size-small: 14px;
+    --font-size-normal: 16px;
+    --font-size-title: 28px;
+}
+
+/*  Perusasetukset  */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    background-attachment: fixed;
+    font-family: var(--font-main);
+    font-size: var(--font-size-normal);
+    color: var(--color-text);
+}
+
+input,
+textarea,
+button {
+    font: inherit;
+}
+
+a {
+    color: var(--color-text);
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+/* Kaikki hover-muutokset tapahtuvat pehmeästi 0.5 sekunnissa */
+
+a,
+button {
+    transition: background-color 0.5s, color 0.5s, box-shadow 0.5s;
+}
+
+/* Näppäimistöllä liikkuva näkee, missä kohdassa on */
+
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 1.5px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/*  Yläpalkki  */
+
+header {
+    padding: 16px 32px;
+    background: var(--color-surface);
+    border: solid 2px rgb(217, 214, 214);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo img {
+    display: block;
+    width: 96px;
+    height: 32px;
+    object-fit: cover;
+}
+
+.header-link {
+    padding: 8px 16px;
+    border: 2px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.header-link:hover {
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+}
+
+/*  Pääsisältö: kuva ja lomake vierekkäin flexboxilla  */
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 32px;
+}
+
+main > section {
+    flex: 1;
+    max-width: 440px;
+}
+
+/*  Kuva  */
+
+.kuva {
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+.kuva img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+/*  Lomakelaatikko  */
+
+section:has(#loginForm) {
+    padding: 32px;
+    background-color: var(--color-surface);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin: 0 0 32px;
+    font-size: var(--font-size-title);
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/*  Kentät  */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: var(--font-size-small);
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Salasana ja Näytä-nappi samalle riville */
+
+.field div:has(#showPassword) {
+    display: flex;
+    gap: 8px;
+}
+
+#showPassword {
+    padding: 0 16px;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+#showPassword:hover {
+    background-color: #ececec;
+}
+
+/* Merkkilaskuri oikeaan reunaan */
+
+#counter {
+    display: block;
+    text-align: right;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+}
+
+/*  Rooli (radio buttonit)  */
+
+fieldset {
+    margin: 0;
+    padding: 16px;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+legend {
+    padding: 0 8px;
+    font-size: var(--font-size-small);
+    font-weight: bold;
+}
+
+fieldset label,
+label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    font-size: var(--font-size-normal);
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary);
+}
+
+/* Roolin virheteksti omalle rivilleen */
+
+fieldset .error {
+    flex-basis: 100%;
+}
+
+/*  Kirjaudu-nappi  */
+
+#loginBtn,
+button[type="submit"] {
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loginBtn:hover:not(:disabled),
+button[type="submit"]:hover:not(:disabled) {
+    background-color: #555555;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/*  Rekisteröityminen  */
+
+section:has(#loginForm) > p:last-child {
+    margin: 32px 0 0;
+    text-align: center;
+    font-size: var(--font-size-small);
+}
+
+/*  Virheet ja tilat (ui.js lisää nämä)  */
+
+.error {
+    color: var(--color-error);
+    font-size: var(--font-size-small);
+    font-weight: bold;
+}
+
+/* Tyhjä virhe ei vie tilaa */
+
+.error:empty {
+    display: none;
+}
+
+/* Yleinen virhe laatikkona lomakkeen yläosassa */
+
+#formError {
+    padding: 12px;
+    border: 2px solid var(--color-error);
+    border-radius: 4px;
+    background-color: #fdecec;
+    white-space: pre-line;
+}
+
+/* Onnistumisviesti samassa laatikossa vihreänä */
+
+#formError.success {
+    color: #1b5e20;
+    border-color: #2e7d32;
+    background-color: #e8f5e9;
+}
+
+/* Virheellinen kenttä */
+
+.invalid {
+    border-color: var(--color-error) !important;
+    border-width: 3px !important;
+}
+
+/* Kirjaudu-nappi latauksen aikana */
+
+.loading {
+    opacity: 0.6;
+    cursor: wait !important;
+}
+
+/*  Alatunniste  */
+
+footer {
+    padding: 16px 32px;
+    background: var(--color-surface);
+    text-align: center;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+    border: solid 2px rgb(230, 227, 227);
+}
+
+/*  Mobiili  */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 12px 16px;
+    }
+
+    main {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+    }
+
+    main > section {
+        flex: none;
+        width: 100%;
+    }
+
+    /* Kuva piiloon mobiilissa */
+    
+    section:has(.kuva) {
+        display: none;
+    }
+
+    section:has(#loginForm) {
+        padding: 32px 16px;
+    }
+}

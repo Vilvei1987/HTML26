@@ -1,0 +1,85 @@
+<!-- VILLEN TEKEMÄ HTML -->
+
+
+
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unohtunut salasana</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Samulin korjaus: vain app.js moduulina, se tuo ui.js:n ja storage.js:n importeilla -->
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- Yläpalkki (Samuli: logo + palvelun nimi vasemmalle, linkki oikealle) -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="">
+            <span>Ufokoulu</span>
+        </a>
+        <a href="index.html" class="header-link">Kirjaudu</a>
+    </header>
+
+
+
+<!-- Samulin lisäämä main-tagi, jotta tyylit näkyy oikein: -->
+
+    <main>
+
+
+ <!-- Samulin lisäämä section-tagi, jotta lomakkeen tyylit näkyy oikein: -->
+
+
+<section>
+
+
+
+
+
+    <h1>Unohditko salasanasi?</h1>
+
+    <p>
+        Anna rekisteröitymisessä käyttämäsi sähköpostiosoite.
+        Lähetämme sinulle ohjeet salasanan vaihtamiseen.
+    </p>
+
+    <form id="loginForm">
+
+        <label for="email">Sähköpostiosoite:</label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="nimi@esimerkki.fi"
+            autocomplete="email"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Lähetä
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="index.html">Takaisin kirjautumiseen</a>
+
+    
+    
+</section>
+
+</main>
+
+<footer>
+    <p>© Ryhmä Ville Samuli Olena</p>
+</footer>
+</body>
+</html>
