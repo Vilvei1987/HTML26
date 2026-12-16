@@ -1,28 +1,95 @@
+
 :root {
-    --taustavari: aquamarine;
-    --tekstivari: rgb(93, 31, 186);
+    --taustavari: rgb(56, 194, 148);
+    --tekstivari: rgb(49, 45, 54);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     background-color: var(--taustavari);
-    text-align: center;
     color: var(--tekstivari);
+    margin: 0;
 }
+
+header {
+    padding: 0.5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--tekstivari);
+    border-radius: 10px;
+    box-shadow: 0 6px 10px var(--tekstivari);
+}
+
 .elaimet {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 300px);
     justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .elaimet img {
-    width: 200px;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
     cursor: pointer;
-    border-radius: 15px;
-    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
+    border-radius: 10px;
+    box-shadow: 0 6px 10px var(--tekstivari);
+    transition: transform 0.2s ease;
 }
 
 .elaimet img:hover {
     transform: scale(1.03);
+}
+
+a {
+    display: inline-block;
+    color: var(--tekstivari);
+    text-decoration: none;
+    font-size: 1.5rem;
+    border: 2px solid var(--tekstivari);
+    box-shadow: 0 6px 10px var(--tekstivari);
+    border-radius: 10px;
+    padding: 0.5rem;
+}
+
+a:hover {
+    color: green;
+    background-color: cyan;
+}
+
+footer {
+    margin-top: 1rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+p {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+.ohje {
+    text-align: center;
+    margin: 1rem;
+}
+
+/* Pienet näytöt */
+@media (max-width: 600px) {
+    .elaimet {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .elaimet img {
+        max-width: calc(50% - 0.5rem);
+    }
 }
