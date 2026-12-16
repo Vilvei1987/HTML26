@@ -1,0 +1,28 @@
+:root {
+    --taustavari: aquamarine;
+    --tekstivari: rgb(93, 31, 186);
+}
+
+body {
+    background-color: var(--taustavari);
+    text-align: center;
+    color: var(--tekstivari);
+}
+.elaimet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.elaimet img {
+    width: 200px;
+    cursor: pointer;
+    border-radius: 15px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
+}
+
+.elaimet img:hover {
+    transform: scale(1.03);
+}
