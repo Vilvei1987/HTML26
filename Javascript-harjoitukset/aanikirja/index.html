@@ -11,19 +11,68 @@
     <header>
         <h1>Äänikirja</h1>
     </header>
+        <p class="ohje">Klikkaa kuvaa, niin kuulet kuinka eläin ääntelee.</p>
     <main class="elaimet">
-    <img src="kuvat/aasi.jpeg"  alt="Aasi" data-aani="aanet/aasi.mp3">
-    <img src="kuvat/lehma.jpeg" alt="Lehmä" data-aani="aanet/lehma.mp3">
-    <img src="kuvat/sika.jpeg"  alt="Sika" data-aani="aanet/sika.mp3">
-    <img src="kuvat/kissa.jpeg" alt="Kissa" data-aani="aanet/kissa.mp3">
-    <img src="kuvat/koira.jpeg" alt="Koira" data-aani="aanet/koira.mp3">
-    <img src="kuvat/kukko.jpeg" alt="Kukko" data-aani="aanet/kukko.mp3">
-    <img src="kuvat/hevonen.jpeg" alt="Hevonen" data-aani="aanet/hevonen.mp3">
-    <img src="kuvat/sammakko.jpeg" alt="Sammakko" data-aani="aanet/sammakko.mp3">
+
+        <div class="elain">
+            <img src="kuvat/aasi.jpeg" alt="Aasi" data-aani="aanet/aasi.mp3">
+            <h2>Aasi</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/lehma.jpeg" alt="Lehmä" data-aani="aanet/lehma.mp3">
+            <h2>Lehmä</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/sika.jpeg" alt="Sika" data-aani="aanet/sika.mp3">
+            <h2>Sika</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/kissa.jpeg" alt="Kissa" data-aani="aanet/kissa.mp3">
+            <h2>Kissa</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/koira.jpeg" alt="Koira" data-aani="aanet/koira.mp3">
+            <h2>Koira</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/kukko.jpeg" alt="Kukko" data-aani="aanet/kukko.mp3">
+            <h2>Kukko</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/hevonen.jpeg" alt="Hevonen" data-aani="aanet/hevonen.mp3">
+            <h2>Hevonen</h2>
+            <span class="vastaus"></span>
+        </div>
+
+        <div class="elain">
+            <img src="kuvat/sammakko.jpeg" alt="Sammakko" data-aani="aanet/sammakko.mp3">
+            <h2>Sammakko</h2>
+            <span class="vastaus"></span>
+        </div>
+
     </main>
-    <p class="ohje">Klikkaa kuvaa, niin kuulet kuinka eläin ääntelee.</p>
-<footer>
-    <a href="mailto:esimerkki@osoite.fi">Palaute</a>
-</footer>
+        <p class="ohje">Paina nappia ja arvaa oikea eläin.</p>
+        
+    <button class="toistaAani" id="toistaAani">
+        Toista ääni
+    </button>
+    <p id="palaute"></p>
+    
+
+    <footer>
+        <p>&copy; Ville</p>
+    </footer>
 </body>
 </html>
