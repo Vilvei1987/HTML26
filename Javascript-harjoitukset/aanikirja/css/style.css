@@ -1,6 +1,10 @@
 :root {
     --taustavari: rgb(47, 165, 126);
     --tekstivari: rgb(49, 45, 54);
+    --korttivari: rgb(245, 255, 249);
+    --korostusvari: rgb(90, 228, 150);
+    --oikeinvari: rgb(35, 155, 85);
+    --vaarinvari: rgb(220, 55, 55);
 }
 
 * {
@@ -8,70 +12,118 @@
 }
 
 body {
-    background-color: var(--taustavari);
+    background: linear-gradient(135deg, rgb(47, 165, 126), rgb(107, 202, 158));
     color: var(--tekstivari);
     margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
 }
 
+/* Yläosa */
+
 header {
-    padding: 0.5rem;
+    padding: 1rem;
     text-align: center;
-    border-bottom: 2px solid var(--tekstivari);
+    background-color: var(--taustavari);
+    border-bottom: 3px solid var(--tekstivari);
     border-radius: 10px;
-    box-shadow: 0 6px 10px var(--tekstivari);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.19);
 }
+
+h1 {
+    font-size: 2.2rem;
+    margin: 0.5rem;
+}
+
+/* Ohjetekstit */
+
+.ohje {
+    text-align: center;
+    margin: 1.5rem 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Eläinruudukko */
 
 .elaimet {
     display: grid;
-    grid-template-columns: repeat(4, 300px);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
     justify-content: center;
     gap: 1.5rem;
     padding: 1.5rem;
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
-.elaimet img {
-    width: 260px;
-    height: 260px;
-    object-fit: cover;
-    cursor: pointer;
-    border-radius: 10px;
-    box-shadow: 0 6px 10px var(--tekstivari);
-    transition: transform 0.2s ease;
-}
-
-.elaimet img:hover {
-    transform: scale(1.03);
-}
+/* Eläinkortit */
 
 .elain {
     position: relative;
     text-align: center;
+    background-color: var(--korttivari);
+    padding: 0.8rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.elain:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Eläinkuvat */
+
+.elaimet img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Eläinten nimet */
 
 .elain h2 {
-    margin-top: 0.5rem;
+    margin: 0.8rem 0 0.3rem;
+    font-size: 1.4rem;
 }
 
+/* Äänivisapainike */
+
 .toistaAani {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--taustavari);
-    border: 4px solid var(--tekstivari);
-    box-shadow: 0 6px 10px var(--tekstivari);
-    border-radius: 10px;
-    padding: 1rem;
-    margin: 1rem auto;
-    font-size: 1.2rem;
+    display: block;
+    margin: 1.5rem auto;
+    padding: 1rem 2rem;
+    background-color: var(--korostusvari);
+    color: var(--tekstivari);
+    border: 3px solid var(--tekstivari);
+    border-radius: 15px;
+    box-shadow: 0 5px 0 var(--tekstivari);
+    font-size: 1.3rem;
+    font-weight: bold;
     cursor: pointer;
-    
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .toistaAani:hover {
-    transform: scale(1.03);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 var(--tekstivari);
 }
+
+.toistaAani:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--tekstivari);
+}
+
+.toistaAani:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* Oikein ja väärin -tekstit */
 
 .vastaus {
     position: absolute;
@@ -82,81 +134,123 @@ header {
     font-weight: bold;
     text-shadow: 2px 2px 4px black;
     pointer-events: none;
+    white-space: nowrap;
 }
 
 /* Oikea vastaus */
+
 .oikein {
-    color: lightgreen;
+    color: var(--oikeinvari);
     animation: ponnahdus 0.5s ease;
 }
 
 /* Väärä vastaus */
+
 .vaarin {
-    color: red;
+    color: var(--vaarinvari);
     animation: heilunta 0.4s ease;
 }
 
 /* Ponnahdus */
+
 @keyframes ponnahdus {
     0% {
         transform: translate(-50%, -50%) scale(0);
     }
+
     70% {
         transform: translate(-50%, -50%) scale(1.3);
     }
+
     100% {
         transform: translate(-50%, -50%) scale(1);
     }
 }
 
 /* Heilunta */
+
 @keyframes heilunta {
     0%, 100% {
         transform: translate(-50%, -50%);
     }
+
     25% {
         transform: translate(-55%, -50%);
     }
+
     75% {
         transform: translate(-45%, -50%);
     }
 }
 
+/* Pelin palaute */
+
 #palaute {
     text-align: center;
     margin: 1rem auto;
+    min-height: 2rem;
     font-size: 1.5rem;
     font-weight: bold;
 }
 
+/* Alatunniste */
+
 footer {
-    margin-top: 1rem;
+    margin-top: 2rem;
     padding: 2rem;
     text-align: center;
+    background-color: var(--taustavari);
+    border-top: 2px solid var(--tekstivari);
+    border-radius: 10px;
 }
 
-p {
-    font-size: 1.3rem;
+footer a {
+    color: var(--tekstivari);
     font-weight: bold;
+    text-decoration: none;
 }
 
-h1 {
-    font-size: 2rem;
+footer a:hover {
+    text-decoration: underline;
 }
 
-.ohje {
-    text-align: center;
-    margin: 1rem;
-}
+/* Mobiilinäkymä */
 
-/* Pienet näytöt */
 @media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
     .elaimet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
         padding: 1rem;
     }
 
-    .elaimet img {
-        max-width: calc(50% - 0.5rem);
+    .elain {
+        padding: 0.5rem;
+    }
+
+    .elain h2 {
+        font-size: 1.1rem;
+    }
+
+    .vastaus {
+        font-size: 1.5rem;
+    }
+
+    .toistaAani {
+        font-size: 1.1rem;
+    }
+}
+
+/* Vähennetyn liikkeen asetus */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
